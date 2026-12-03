@@ -18,6 +18,7 @@ spc/
 ├── README.md
 ├── .gitignore
 └── 1st sem/
+    ├── practical1.c
     ├── practical2.c
     ├── practical3.c
     ├── practical4.c
@@ -53,6 +54,7 @@ spc/
 
 | File | Lab Lecture | Program Description |
 | :--- | :--- | :--- |
+| [`practical1.c`](1st%20sem/practical1.c) | 1–2 | Print `"Hello, World!"`, basic C program structure, preprocessors, and compilation flow |
 | [`practical2.c`](1st%20sem/practical2.c) | 3–4 | Print `"Hello, C!"`, single-line & multi-line comments, `main()` function and basic C syntax |
 | [`practical3.c`](1st%20sem/practical3.c) | 5–6 | Macros and preprocessor directives (`#define`, `#include <stdio.h>`) and effect of comments |
 | [`practical4.c`](1st%20sem/practical4.c) | 7–8 | Take user input for name, age, and marks in three subjects with formatted output |
