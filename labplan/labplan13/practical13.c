@@ -1,10 +1,6 @@
-/*
- * Practical 13: Count Total Digits in an Integer and Print Its Reverse
- */
-
 #include <stdio.h>
 
-int main(void) {
+int main() {
     long num, temp, reversed = 0;
     int count = 0;
     int isNegative = 0;
@@ -25,11 +21,10 @@ int main(void) {
         temp = num;
     }
 
-    /* Extract digits from right to left to count and build reversed number */
     while (temp > 0) {
-        int digit = (int)(temp % 10);      /* Get last digit */
-        reversed = reversed * 10 + digit;  /* Append digit to reversed number */
-        temp /= 10;                        /* Remove last digit */
+        int digit = (int)(temp % 10);
+        reversed = reversed * 10 + digit;
+        temp /= 10;
         count++;
     }
 

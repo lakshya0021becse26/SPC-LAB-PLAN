@@ -1,16 +1,9 @@
-/*
- * Practical 22:
- *   (a) 1D Array: Student marks (total, average, highest, lowest)
- *   (b) 2D Array: Matrix addition
- */
-
 #include <stdio.h>
 
 #define MAX_STUDENTS 100
 #define MAX_DIM 10
 
-int main(void) {
-    /* Part (a): 1D Array for Student Marks */
+int main() {
     int n;
     float marks[MAX_STUDENTS];
     float total = 0.0f, average = 0.0f, highest = 0.0f, lowest = 0.0f;
@@ -49,7 +42,6 @@ int main(void) {
     printf("Highest Marks : %.2f\n", highest);
     printf("Lowest Marks  : %.2f\n\n", lowest);
 
-    /* Part (b): 2D Array for Matrix Addition */
     int rows, cols;
     int matA[MAX_DIM][MAX_DIM], matB[MAX_DIM][MAX_DIM], sumMat[MAX_DIM][MAX_DIM];
 
@@ -78,7 +70,6 @@ int main(void) {
         }
     }
 
-    /* Perform addition */
     for (int i = 0; i < rows; i++) {
         for (int j = 0; j < cols; j++) {
             sumMat[i][j] = matA[i][j] + matB[i][j];

@@ -1,13 +1,5 @@
-/*
- * Practical 20: Three User-Defined Functions in One Program
- *   (a) Calculate factorial of a number
- *   (b) Check whether a number is prime
- *   (c) Swap two numbers (using pointers)
- */
-
 #include <stdio.h>
 
-/* (a) Returns factorial of n (supports 0 to 12 for 32-bit unsigned long) */
 unsigned long calculateFactorial(int n) {
     unsigned long fact = 1UL;
     for (int i = 1; i <= n; i++) {
@@ -16,12 +8,10 @@ unsigned long calculateFactorial(int n) {
     return fact;
 }
 
-/* (b) Returns 1 if n is prime, 0 otherwise */
 int isPrime(int n) {
     if (n < 2) {
         return 0;
     }
-    /* Using i <= n / i avoids integer overflow of i * i */
     for (int i = 2; i <= n / i; i++) {
         if (n % i == 0) {
             return 0;
@@ -30,21 +20,21 @@ int isPrime(int n) {
     return 1;
 }
 
-/* (c) Swaps the values of two integers via pointers */
-void swapNumbers(int *a, int *b) {
-    int temp = *a;
-    *a = *b;
-    *b = temp;
+void swapNumbers(int a, int b) {
+    printf("Before swap: x = %d, y = %d\n", a, b);
+    int temp = a;
+    a = b;
+    b = temp;
+    printf("After swap : x = %d, y = %d\n", a, b);
 }
 
-/* Flushes leftover characters from stdin */
-void clearInputBuffer(void) {
+void clearInputBuffer() {
     int c;
     while ((c = getchar()) != '\n' && c != EOF) {
     }
 }
 
-int main(void) {
+int main() {
     int choice = 0;
 
     do {
@@ -92,9 +82,7 @@ int main(void) {
                 int x, y;
                 printf("Enter two integers (x and y): ");
                 scanf("%d %d", &x, &y);
-                printf("Before swap: x = %d, y = %d\n", x, y);
-                swapNumbers(&x, &y);
-                printf("After swap : x = %d, y = %d\n", x, y);
+                swapNumbers(x, y);
                 break;
             }
 

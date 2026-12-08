@@ -1,12 +1,8 @@
-/*
- * Practical 23: Find and Display All Duplicate Elements in an Integer Array
- */
-
 #include <stdio.h>
 
 #define MAX_SIZE 100
 
-int main(void) {
+int main() {
     int n;
     int arr[MAX_SIZE];
     int visited[MAX_SIZE] = {0};
@@ -35,7 +31,7 @@ int main(void) {
         int count = 1;
         for (int j = i + 1; j < n; j++) {
             if (arr[j] == arr[i]) {
-                visited[j] = 1; /* Mark duplicate occurrences as visited */
+                visited[j] = 1;
                 count++;
             }
         }

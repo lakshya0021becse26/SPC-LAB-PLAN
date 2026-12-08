@@ -1,33 +1,26 @@
-/*
- * Practical 16: Print Left-Aligned and Right-Aligned Right-Angled Star Triangles (6 Rows)
- */
-
 #include <stdio.h>
 
-int main(void) {
-    int rows = 6;
+int main() {
+    int rows = 5;
 
-    /* (a) Left-aligned right-angled triangle of '*' */
-    printf("(a) Left-Aligned Star Pattern:\n");
+    printf("(a) Pyramid Star Pattern:\n");
     for (int i = 1; i <= rows; i++) {
-        for (int j = 1; j <= i; j++) {
+        for (int space = 1; space <= rows - i; space++) {
+            printf(" ");
+        }
+        for (int star = 1; star <= 2 * i - 1; star++) {
             printf("*");
         }
         printf("\n");
     }
 
-    printf("\n");
-
-    /* (b) Right-aligned right-angled triangle of '*' */
-    printf("(b) Right-Aligned Star Pattern:\n");
+    printf("\n(b) Number Pyramid Pattern:\n");
     for (int i = 1; i <= rows; i++) {
-        /* Print leading spaces */
         for (int space = 1; space <= rows - i; space++) {
             printf(" ");
         }
-        /* Print stars */
-        for (int star = 1; star <= i; star++) {
-            printf("*");
+        for (int num = 1; num <= i; num++) {
+            printf("%d ", num);
         }
         printf("\n");
     }

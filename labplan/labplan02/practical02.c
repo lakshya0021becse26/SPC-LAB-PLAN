@@ -12,10 +12,9 @@
 
 /*
  * main() is the entry point of every C program.
- * 'int' indicates it returns an integer status code to the OS.
- * 'void' indicates it accepts no command-line arguments here.
+ * 'int' indicates it returns an integer status code to the operating system.
  */
-int main(void) {
+int main() {
     // Single-line comment: Print the greeting message to the screen
     printf("Hello, C!\n");
 

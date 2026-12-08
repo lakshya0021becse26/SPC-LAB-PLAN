@@ -1,17 +1,11 @@
-/*
- * Practical 7: Arithmetic, Relational, Logical, Assignment, Increment/Decrement,
- * and Bitwise Operators
- */
-
 #include <stdio.h>
 
-int main(void) {
+int main() {
     int a, b, x;
 
     printf("Enter two integers (a and b): ");
     scanf("%d %d", &a, &b);
 
-    /* 1. Arithmetic Operators */
     printf("\n=== 1. Arithmetic Operators ===\n");
     printf("a + b = %d\n", a + b);
     printf("a - b = %d\n", a - b);
@@ -23,7 +17,6 @@ int main(void) {
         printf("a / b and a %% b cannot be evaluated (division by zero).\n");
     }
 
-    /* 2. Relational Operators (1 = True, 0 = False) */
     printf("\n=== 2. Relational Operators (1 = True, 0 = False) ===\n");
     printf("a == b : %d\n", a == b);
     printf("a != b : %d\n", a != b);
@@ -32,13 +25,11 @@ int main(void) {
     printf("a >= b : %d\n", a >= b);
     printf("a <= b : %d\n", a <= b);
 
-    /* 3. Logical Operators */
     printf("\n=== 3. Logical Operators ===\n");
     printf("(a > 0 && b > 0) : %d\n", (a > 0 && b > 0));
     printf("(a > 0 || b > 0) : %d\n", (a > 0 || b > 0));
     printf("!(a == b)        : %d\n", !(a == b));
 
-    /* 4. Assignment Operators */
     printf("\n=== 4. Assignment Operators ===\n");
     x = a;
     printf("Initial x = a -> %d\n", x);
@@ -55,7 +46,6 @@ int main(void) {
         printf("x %%= b        -> %d\n", x);
     }
 
-    /* 5. Increment and Decrement Operators */
     printf("\n=== 5. Increment & Decrement Operators ===\n");
     x = a;
     printf("Starting x = %d\n", x);
@@ -66,7 +56,6 @@ int main(void) {
     printf(", then x becomes %d\n", x);
     printf("Pre-decrement  (--x) decrements first, prints %d\n", --x);
 
-    /* 6. Bitwise Operators */
     printf("\n=== 6. Bitwise Operators ===\n");
     printf("a & b  (Bitwise AND)        = %d\n", a & b);
     printf("a | b  (Bitwise OR)         = %d\n", a | b);

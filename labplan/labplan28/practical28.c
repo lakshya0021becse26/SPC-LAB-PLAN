@@ -1,7 +1,3 @@
-/*
- * Practical 28: Add Two Complex Numbers Using Structures
- */
-
 #include <stdio.h>
 
 struct Complex {
@@ -9,7 +5,6 @@ struct Complex {
     float imag;
 };
 
-/* Adds two complex numbers: (a + bi) + (c + di) = (a + c) + (b + d)i */
 struct Complex addComplex(struct Complex c1, struct Complex c2) {
     struct Complex sum;
     sum.real = c1.real + c2.real;
@@ -17,7 +12,6 @@ struct Complex addComplex(struct Complex c1, struct Complex c2) {
     return sum;
 }
 
-/* Displays a complex number cleanly with proper + / - sign */
 void printComplex(struct Complex c) {
     if (c.imag >= 0.0f) {
         printf("%.2f + %.2fi", c.real, c.imag);
@@ -26,7 +20,7 @@ void printComplex(struct Complex c) {
     }
 }
 
-int main(void) {
+int main() {
     struct Complex num1, num2, result;
 
     printf("Enter real and imaginary parts of 1st complex number: ");

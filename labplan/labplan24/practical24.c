@@ -1,7 +1,3 @@
-/*
- * Practical 24: Multiply Two Matrices Using Multi-Dimensional Arrays
- */
-
 #include <stdio.h>
 
 #define MAX_DIM 10
@@ -25,7 +21,7 @@ void printMatrix(int mat[MAX_DIM][MAX_DIM], int rows, int cols) {
     }
 }
 
-int main(void) {
+int main() {
     int r1, c1, r2, c2;
     int matA[MAX_DIM][MAX_DIM], matB[MAX_DIM][MAX_DIM], product[MAX_DIM][MAX_DIM];
 
@@ -41,7 +37,6 @@ int main(void) {
         return 1;
     }
 
-    /* Multiplication rule: columns of A must equal rows of B */
     if (c1 != r2) {
         printf("Matrix multiplication not possible! Columns of A (%d) != Rows of B (%d).\n", c1, r2);
         return 1;
@@ -50,7 +45,6 @@ int main(void) {
     readMatrix(matA, r1, c1, 'A');
     readMatrix(matB, r2, c2, 'B');
 
-    /* Multiply Matrix A and Matrix B */
     for (int i = 0; i < r1; i++) {
         for (int j = 0; j < c2; j++) {
             product[i][j] = 0;

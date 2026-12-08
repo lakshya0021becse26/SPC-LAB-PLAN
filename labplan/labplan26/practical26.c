@@ -1,9 +1,4 @@
-/*
- * Practical 26: Array of Structures for Student Details
- */
-
 #include <stdio.h>
-#include <string.h>
 
 #define MAX_STUDENTS 50
 
@@ -14,25 +9,12 @@ struct Student {
     float marks;
 };
 
-void clearInputBuffer(void) {
-    int c;
-    while ((c = getchar()) != '\n' && c != EOF) {
-    }
-}
-
-void readLine(char *buffer, int size) {
-    if (fgets(buffer, size, stdin) != NULL) {
-        buffer[strcspn(buffer, "\r\n")] = '\0';
-    }
-}
-
-int main(void) {
+int main() {
     int n;
     struct Student students[MAX_STUDENTS];
 
     printf("Enter number of students (1 to %d): ", MAX_STUDENTS);
     scanf("%d", &n);
-    clearInputBuffer();
 
     if (n < 1 || n > MAX_STUDENTS) {
         printf("Invalid number of students.\n");
@@ -43,17 +25,15 @@ int main(void) {
         printf("\n--- Enter Details for Student %d ---\n", i + 1);
         printf("Roll Number : ");
         scanf("%d", &students[i].rollNo);
-        clearInputBuffer();
 
         printf("Name        : ");
-        readLine(students[i].name, sizeof(students[i].name));
+        scanf(" %49[^\n]", students[i].name);
 
         printf("Course      : ");
-        readLine(students[i].course, sizeof(students[i].course));
+        scanf(" %29[^\n]", students[i].course);
 
         printf("Marks       : ");
         scanf("%f", &students[i].marks);
-        clearInputBuffer();
     }
 
     printf("\n====================================================================\n");

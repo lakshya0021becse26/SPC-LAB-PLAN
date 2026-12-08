@@ -1,30 +1,14 @@
-/*
- * Practical 30: Menu-Driven Program Demonstrating String Operations
- *   1. String Length       (strlen)
- *   2. String Concatenation(strcat)
- *   3. String Copy         (strcpy)
- *   4. String Comparison   (strcmp)
- *   5. String Reversal     (portable reverseString function)
- */
-
 #include <stdio.h>
 #include <string.h>
 
 #define MAX_LEN 100
 
-void clearInputBuffer(void) {
+void clearInputBuffer() {
     int c;
     while ((c = getchar()) != '\n' && c != EOF) {
     }
 }
 
-void readString(char *str, int size) {
-    if (fgets(str, size, stdin) != NULL) {
-        str[strcspn(str, "\r\n")] = '\0';
-    }
-}
-
-/* Portable in-place string reversal (avoids non-standard strrev dependency) */
 void reverseString(char str[]) {
     size_t len = strlen(str);
     if (len == 0) {
@@ -41,7 +25,7 @@ void reverseString(char str[]) {
     }
 }
 
-int main(void) {
+int main() {
     int choice = 0;
 
     do {
@@ -65,7 +49,8 @@ int main(void) {
             case 1: {
                 char str[MAX_LEN];
                 printf("Enter a string: ");
-                readString(str, sizeof(str));
+                fgets(str, sizeof(str), stdin);
+                str[strcspn(str, "\r\n")] = '\0';
                 printf("Length of \"%s\" = %lu\n", str, (unsigned long)strlen(str));
                 break;
             }
@@ -73,9 +58,11 @@ int main(void) {
             case 2: {
                 char str1[MAX_LEN * 2], str2[MAX_LEN];
                 printf("Enter first string: ");
-                readString(str1, MAX_LEN);
+                fgets(str1, MAX_LEN, stdin);
+                str1[strcspn(str1, "\r\n")] = '\0';
                 printf("Enter second string: ");
-                readString(str2, sizeof(str2));
+                fgets(str2, sizeof(str2), stdin);
+                str2[strcspn(str2, "\r\n")] = '\0';
 
                 if (strlen(str1) + strlen(str2) < sizeof(str1)) {
                     strcat(str1, str2);
@@ -89,7 +76,8 @@ int main(void) {
             case 3: {
                 char source[MAX_LEN], destination[MAX_LEN];
                 printf("Enter source string: ");
-                readString(source, sizeof(source));
+                fgets(source, sizeof(source), stdin);
+                source[strcspn(source, "\r\n")] = '\0';
                 strcpy(destination, source);
                 printf("Copied string (destination): \"%s\"\n", destination);
                 break;
@@ -99,9 +87,11 @@ int main(void) {
                 char str1[MAX_LEN], str2[MAX_LEN];
                 int cmp;
                 printf("Enter first string: ");
-                readString(str1, sizeof(str1));
+                fgets(str1, sizeof(str1), stdin);
+                str1[strcspn(str1, "\r\n")] = '\0';
                 printf("Enter second string: ");
-                readString(str2, sizeof(str2));
+                fgets(str2, sizeof(str2), stdin);
+                str2[strcspn(str2, "\r\n")] = '\0';
 
                 cmp = strcmp(str1, str2);
                 if (cmp == 0) {
@@ -117,7 +107,8 @@ int main(void) {
             case 5: {
                 char str[MAX_LEN];
                 printf("Enter a string to reverse: ");
-                readString(str, sizeof(str));
+                fgets(str, sizeof(str), stdin);
+                str[strcspn(str, "\r\n")] = '\0';
                 reverseString(str);
                 printf("Reversed string: \"%s\"\n", str);
                 break;

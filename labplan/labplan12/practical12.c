@@ -1,11 +1,6 @@
-/*
- * Practical 12: Check Whether a Number Is an Armstrong Number Using a for Loop
- * Example: 153 = 1^3 + 5^3 + 3^3 = 1 + 125 + 27 = 153
- */
-
 #include <stdio.h>
 
-int main(void) {
+int main() {
     int num, temp, digits = 0;
     long sum = 0;
 
@@ -17,7 +12,6 @@ int main(void) {
         return 0;
     }
 
-    /* Count the number of digits using a for loop */
     if (num == 0) {
         digits = 1;
     } else {
@@ -26,7 +20,6 @@ int main(void) {
         }
     }
 
-    /* Compute sum of each digit raised to the power of 'digits' using for loops */
     for (temp = num; temp > 0; temp /= 10) {
         int digit = temp % 10;
         long power = 1;

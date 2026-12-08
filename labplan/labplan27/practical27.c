@@ -1,7 +1,3 @@
-/*
- * Practical 27: Add Two Distances (Feet and Inches) Using a Structure
- */
-
 #include <stdio.h>
 
 struct Distance {
@@ -14,7 +10,6 @@ struct Distance addDistances(struct Distance d1, struct Distance d2) {
     result.feet = d1.feet + d2.feet;
     result.inches = d1.inches + d2.inches;
 
-    /* Convert every 12 inches into 1 foot */
     if (result.inches >= 12.0f) {
         int extraFeet = (int)(result.inches / 12.0f);
         result.feet += extraFeet;
@@ -24,7 +19,7 @@ struct Distance addDistances(struct Distance d1, struct Distance d2) {
     return result;
 }
 
-int main(void) {
+int main() {
     struct Distance dist1, dist2, total;
 
     printf("=== Enter First Distance ===\n");

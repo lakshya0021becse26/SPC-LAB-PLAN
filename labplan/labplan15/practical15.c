@@ -1,19 +1,12 @@
-/*
- * Practical 15: Menu-Driven Program Using switch-case
- *   (i)  Check whether an alphabet is a vowel or consonant
- *   (ii) Check whether a number is positive, negative, or zero
- */
-
 #include <stdio.h>
 
-/* Flushes leftover characters (including newline) from stdin */
-void clearInputBuffer(void) {
+void clearInputBuffer() {
     int c;
     while ((c = getchar()) != '\n' && c != EOF) {
     }
 }
 
-int main(void) {
+int main() {
     int choice = 0;
 
     do {
@@ -34,7 +27,7 @@ int main(void) {
             case 1: {
                 char ch;
                 printf("Enter an alphabet: ");
-                scanf(" %c", &ch); /* Leading space skips whitespace/newlines */
+                scanf(" %c", &ch);
                 clearInputBuffer();
 
                 if ((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z')) {
@@ -58,7 +51,6 @@ int main(void) {
                 printf("Enter an integer: ");
                 scanf("%d", &num);
 
-                /* Maps positive -> 1, negative -> -1, zero -> 0 for switch-case */
                 sign = (num > 0) - (num < 0);
 
                 switch (sign) {

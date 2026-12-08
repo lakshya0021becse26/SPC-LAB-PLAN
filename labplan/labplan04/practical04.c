@@ -1,11 +1,6 @@
-/*
- * Practical 4: User Input (Name, Age, Marks in 3 Subjects) and Formatted Output
- */
-
 #include <stdio.h>
-#include <string.h>
 
-int main(void) {
+int main() {
     char name[100];
     int age;
     float mark1, mark2, mark3;
@@ -14,10 +9,7 @@ int main(void) {
     printf("=== Student Details Input ===\n");
 
     printf("Enter student name: ");
-    if (fgets(name, sizeof(name), stdin) != NULL) {
-        /* Remove trailing newline character added by fgets, if present */
-        name[strcspn(name, "\r\n")] = '\0';
-    }
+    scanf(" %99[^\n]", name);
 
     printf("Enter age: ");
     scanf("%d", &age);
@@ -34,7 +26,6 @@ int main(void) {
     total = mark1 + mark2 + mark3;
     percentage = (total / 300.0f) * 100.0f;
 
-    /* Neatly formatted output */
     printf("\n========================================\n");
     printf("           STUDENT REPORT CARD          \n");
     printf("========================================\n");

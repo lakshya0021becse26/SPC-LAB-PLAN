@@ -1,10 +1,6 @@
-/*
- * Practical 10: Student Grade Calculation (if-else ladder) and Remarks (switch-case)
- */
-
 #include <stdio.h>
 
-int main(void) {
+int main() {
     float marks;
     char grade;
 
@@ -16,7 +12,6 @@ int main(void) {
         return 1;
     }
 
-    /* Determine grade using if-else-if ladder */
     if (marks >= 90.0f) {
         grade = 'A';
     } else if (marks >= 80.0f) {
@@ -35,7 +30,6 @@ int main(void) {
     printf("Assigned Grade : %c\n", grade);
     printf("Remark         : ");
 
-    /* Display remarks using switch-case */
     switch (grade) {
         case 'A':
             printf("Excellent! Outstanding performance.\n");

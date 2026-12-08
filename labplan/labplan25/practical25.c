@@ -1,12 +1,8 @@
-/*
- * Practical 25: Find and Display the Transpose of a Matrix Using a 2D Array
- */
-
 #include <stdio.h>
 
 #define MAX_DIM 10
 
-int main(void) {
+int main() {
     int rows, cols;
     int matrix[MAX_DIM][MAX_DIM], transpose[MAX_DIM][MAX_DIM];
 
@@ -26,7 +22,6 @@ int main(void) {
         }
     }
 
-    /* Compute transpose: swap rows and columns */
     for (int i = 0; i < rows; i++) {
         for (int j = 0; j < cols; j++) {
             transpose[j][i] = matrix[i][j];

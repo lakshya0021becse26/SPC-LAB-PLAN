@@ -12,7 +12,7 @@
 /* Function-like macro to compute the area of a circle */
 #define CIRCLE_AREA(r) (PI * (r) * (r))
 
-int main(void) {
+int main() {
     double radius = 5.0;
     int score = 75;
 
